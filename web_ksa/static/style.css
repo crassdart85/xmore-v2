@@ -578,6 +578,198 @@ footer .disclaimer-text {
 }
 
 /* ===========================
+   Small button variant
+   =========================== */
+
+.btn-sm {
+    padding: 8px 20px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.report-meta-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ===========================
+   Stocks Grid
+   =========================== */
+
+.stocks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stock-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    display: block;
+}
+
+.stock-card:hover {
+    border-color: rgba(0, 201, 167, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.stock-ticker {
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'Courier New', monospace;
+    direction: ltr;
+    text-align: right;
+}
+
+.stock-name-ar {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.stock-name-en {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    direction: ltr;
+    text-align: right;
+}
+
+.stock-sector {
+    display: inline-block;
+    background: rgba(255, 184, 0, 0.1);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===========================
+   Stock Detail Page
+   =========================== */
+
+.stock-header {
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid var(--teal);
+}
+
+.stock-header h1 {
+    font-size: 36px;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.stock-meta-line {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.stock-en-name {
+    color: var(--text-secondary);
+    font-size: 16px;
+    direction: ltr;
+}
+
+.stock-ticker-badge {
+    background: rgba(0, 201, 167, 0.12);
+    color: var(--teal);
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    direction: ltr;
+}
+
+.stock-sector-badge {
+    background: rgba(255, 184, 0, 0.1);
+    color: var(--gold);
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stock-mentions h2 {
+    font-size: 24px;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+}
+
+.mention-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.mention-date {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 8px;
+}
+
+.mention-snippet {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.related-stocks {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--card-border);
+}
+
+.related-stocks h2 {
+    font-size: 20px;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.related-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.related-chip {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.related-chip:hover {
+    background: rgba(0, 201, 167, 0.1);
+    border-color: rgba(0, 201, 167, 0.2);
+    color: var(--teal);
+}
+
+/* ===========================
    Responsive
    =========================== */
 
@@ -586,7 +778,8 @@ footer .disclaimer-text {
         font-size: 36px;
     }
 
-    .features-grid {
+    .features-grid,
+    .stocks-grid {
         grid-template-columns: 1fr;
     }
 

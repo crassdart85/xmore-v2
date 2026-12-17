@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}الأسهم المتابَعة — إكسمور{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="archive-page">
+        <div class="section-title">
+            <h2>الأسهم المتابَعة</h2>
+            <p>١٢ سهماً من أبرز الشركات المدرجة في السوق السعودي</p>
+        </div>
+
+        <div class="stocks-grid">
+            {% for ticker, stock in stocks.items() %}
+            <a href="/stock/{{ ticker }}" class="stock-card">
+                <div class="stock-ticker">{{ ticker }}.SR</div>
+                <div class="stock-name-ar">{{ stock.name_ar }}</div>
+                <div class="stock-name-en">{{ stock.name_en }}</div>
+                <div class="stock-sector">{{ stock.sector }}</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

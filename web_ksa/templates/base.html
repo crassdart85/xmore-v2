@@ -16,6 +16,7 @@
             <a href="/" class="logo">X<span>more</span></a>
             <ul class="nav-links">
                 <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>الرئيسية</a></li>
+                <li><a href="/stocks" {% if request.path.startswith('/stock') %}class="active"{% endif %}>الأسهم</a></li>
                 <li><a href="/archive" {% if request.path == '/archive' %}class="active"{% endif %}>الأرشيف</a></li>
                 <li><a href="/about" {% if request.path == '/about' %}class="active"{% endif %}>عن المشروع</a></li>
             </ul>

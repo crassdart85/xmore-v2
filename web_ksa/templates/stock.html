@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ stock.name_ar }} ({{ ticker }}) — إكسمور{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="report-page">
+        <!-- Stock Header -->
+        <div class="stock-header">
+            <div class="stock-header-top">
+                <div>
+                    <h1>{{ stock.name_ar }}</h1>
+                    <div class="stock-meta-line">
+                        <span class="stock-en-name">{{ stock.name_en }}</span>
+                        <span class="stock-ticker-badge">{{ ticker }}.SR</span>
+                        <span class="stock-sector-badge">{{ stock.sector }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mentions in reports -->
+        <div class="stock-mentions">
+            <h2>ذُكر في التقارير</h2>
+
+            {% if mentions %}
+                {% for m in mentions %}
+                <div class="mention-card">
+                    <a href="/report/{{ m.date }}" class="mention-date">{{ m.date_ar }}</a>
+                    <p class="mention-snippet">{{ m.snippet }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h3>لم يُذكر بعد</h3>
+                    <p>سيظهر هنا عند ذكر هذا السهم في التقارير الأسبوعية</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Other tracked stocks -->
+        <div class="related-stocks">
+            <h2>أسهم أخرى</h2>
+            <div class="related-grid">
+                {% for t, s in all_stocks.items() %}
+                    {% if t != ticker %}
+                    <a href="/stock/{{ t }}" class="related-chip">{{ s.name_ar }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

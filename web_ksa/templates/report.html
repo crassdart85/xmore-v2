@@ -7,7 +7,10 @@
     <div class="report-page">
         <div class="report-meta">
             <span class="date-badge">{{ report.date_ar }}</span>
-            <a href="/archive" style="font-size: 14px;">← العودة للأرشيف</a>
+            <div class="report-meta-actions">
+                <a href="/report/{{ report.date }}/pdf" class="btn btn-secondary btn-sm">تحميل PDF</a>
+                <a href="/archive" style="font-size: 14px;">← العودة للأرشيف</a>
+            </div>
         </div>
         <div class="report-content">
             {{ report_html | safe }}
