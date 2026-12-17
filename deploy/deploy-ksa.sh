@@ -16,11 +16,12 @@ sudo -u xmore git pull origin tadawul-analyst
 
 # 2. Install Python dependencies
 echo "[2/6] Installing Python dependencies..."
-pip3 install flask gunicorn --break-system-packages -q
+pip3 install flask gunicorn weasyprint python-dotenv --break-system-packages -q
 
 # 3. Ensure reports directory exists
 echo "[3/6] Setting up data directories..."
 sudo -u xmore mkdir -p /home/xmore/xmore-v2/data/reports
+sudo -u xmore mkdir -p /home/xmore/xmore-v2/data/pdfs
 
 # 4. Install systemd service
 echo "[4/6] Setting up systemd service..."
@@ -92,5 +93,10 @@ echo ""
 echo "=== Deploy complete ==="
 echo "Landing page: http://164.92.160.88/ksa/"
 echo "Report archive: http://164.92.160.88/ksa/archive"
+echo "Stocks:        http://164.92.160.88/ksa/stocks"
+echo "API:           http://164.92.160.88/ksa/api/v1/market"
 echo ""
-echo "Next: set up your Telegram bot, then run the weekly pipeline."
+echo "Next steps:"
+echo "  1. Set up Telegram bot (@BotFather) and add tokens to .env"
+echo "  2. For X posting: pip3 install tweepy, add X API keys to .env"
+echo "  3. Set up cron: 0 13 * * 4  (Thursday 16:00 Riyadh)"
