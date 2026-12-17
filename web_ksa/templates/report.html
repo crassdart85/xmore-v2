@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ report.title }} — إكسمور{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="report-page">
+        <div class="report-meta">
+            <span class="date-badge">{{ report.date_ar }}</span>
+            <a href="/archive" style="font-size: 14px;">← العودة للأرشيف</a>
+        </div>
+        <div class="report-content">
+            {{ report_html | safe }}
+        </div>
+        <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--card-border); text-align: center;">
+            <a href="/archive" class="btn btn-secondary">تقارير سابقة</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

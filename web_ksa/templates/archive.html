@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}أرشيف التقارير — إكسمور{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="archive-page">
+        <div class="section-title">
+            <h2>أرشيف التقارير</h2>
+            <p>جميع التقارير الأسبوعية السابقة</p>
+        </div>
+
+        {% if reports %}
+        <div class="archive-list">
+            {% for report in reports %}
+            <a href="/report/{{ report.date }}" class="archive-item">
+                <div>
+                    <div class="title">{{ report.title }}</div>
+                    <div class="date">{{ report.date_ar }}</div>
+                </div>
+                <span class="arrow">←</span>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>لا توجد تقارير بعد</h3>
+            <p>سيظهر أول تقرير هنا بعد تشغيل النظام يوم الخميس القادم.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

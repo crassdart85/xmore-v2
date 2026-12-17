@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}عن المشروع — إكسمور{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="report-page">
+        <div style="margin-bottom: 48px;">
+            <h1 style="font-size: 40px; color: #FFFFFF; margin-bottom: 20px;">عن إكسمور</h1>
+            <p style="font-size: 20px; color: var(--text-secondary); line-height: 2;">
+                إكسمور هو نظام ذكاء اصطناعي يُنتج تقريراً أسبوعياً باللغة العربية عن أداء السوق السعودي (تداول). يعمل النظام بالكامل بشكل تلقائي — من جمع البيانات إلى كتابة التقرير وتوزيعه.
+            </p>
+        </div>
+
+        <div style="margin-bottom: 48px;">
+            <h2 style="font-size: 28px; color: var(--teal); margin-bottom: 20px;">لماذا هذا المشروع؟</h2>
+            <p style="font-size: 18px; color: var(--text-secondary); line-height: 2; margin-bottom: 16px;">
+                السوق السعودي هو الأكبر في الشرق الأوسط بقيمة سوقية تتجاوز 9 تريليون ريال. في فبراير 2026، فُتح السوق أمام جميع المستثمرين الأجانب. رغم ذلك، لا تتوفر أدوات تحليل عربية مجانية تعتمد على الذكاء الاصطناعي لخدمة المستثمر العادي.
+            </p>
+            <p style="font-size: 18px; color: var(--text-secondary); line-height: 2;">
+                إكسمور يسدّ هذه الفجوة: يقدّم تحليلاً أسبوعياً باللغة العربية، مبنياً على بيانات حقيقية وأخبار فعلية — مجاناً وبدون إعلانات.
+            </p>
+        </div>
+
+        <div style="margin-bottom: 48px;">
+            <h2 style="font-size: 28px; color: var(--teal); margin-bottom: 20px;">كيف يعمل النظام</h2>
+            <p style="font-size: 18px; color: var(--text-secondary); line-height: 2; margin-bottom: 16px;">
+                يتكون النظام من ثلاثة وكلاء ذكاء اصطناعي متخصصين:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px;">
+                <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px 28px; border-right: 4px solid var(--teal);">
+                    <h3 style="font-size: 20px; color: #FFFFFF; margin-bottom: 8px;">وكيل البيانات</h3>
+                    <p style="font-size: 16px; color: var(--text-secondary);">يسحب أسعار الأسهم وأحجام التداول يومياً، يحسب المؤشرات الفنية، ويرصد التحركات الكبيرة في السوق.</p>
+                </div>
+                <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px 28px; border-right: 4px solid var(--gold);">
+                    <h3 style="font-size: 20px; color: #FFFFFF; margin-bottom: 8px;">وكيل الأخبار</h3>
+                    <p style="font-size: 16px; color: var(--text-secondary);">يتابع مئات المصادر الإخبارية بالعربية والإنجليزية، يقيّم أثر كل خبر على كل شركة بدرجة رقمية.</p>
+                </div>
+                <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px 28px; border-right: 4px solid var(--coral);">
+                    <h3 style="font-size: 20px; color: #FFFFFF; margin-bottom: 8px;">وكيل التحليل</h3>
+                    <p style="font-size: 16px; color: var(--text-secondary);">يجمع كل المُدخلات ويكتب تقريراً عربياً منظّماً: نظرة عامة على السوق، أداء القطاعات، أسهم تحت المجهر، والأسبوع المقبل.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 48px;">
+            <h2 style="font-size: 28px; color: var(--teal); margin-bottom: 20px;">مَن يبني هذا</h2>
+            <p style="font-size: 18px; color: var(--text-secondary); line-height: 2;">
+                <strong style="color: #FFFFFF;">معتصم حاتم</strong> — مهندس أنظمة ومحلل أعمال مقيم في الرياض، بخلفية في علوم الحاسب وماجستير إدارة أعمال. يعمل على إكسمور كمشروع جانبي يجمع بين الذكاء الاصطناعي والأسواق المالية.
+            </p>
+        </div>
+
+        <div style="background: rgba(255, 184, 0, 0.06); border: 1px solid rgba(255, 184, 0, 0.12); border-radius: 12px; padding: 24px 28px;">
+            <p style="font-size: 15px; color: var(--gold); line-height: 1.8;">
+                ⚠️ إكسمور يقدم تحليلاً آلياً للسوق وليس توصية استثمارية. جميع قرارات الاستثمار هي مسؤولية المستثمر. المحتوى مُولّد بالذكاء الاصطناعي وقد يحتوي على أخطاء.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">تقرير أسبوعي كل خميس</div>
+        <h1>
+            محلل <span class="highlight">الذكاء الاصطناعي</span>
+            <br>للسوق السعودي
+        </h1>
+        <p>
+            نظام وكلاء ذكاء اصطناعي يجمع البيانات والأخبار ويكتب تقريراً عربياً أسبوعياً عن أداء السوق السعودي — تلقائياً بالكامل.
+        </p>
+        <div class="hero-cta">
+            {% if latest %}
+            <a href="/report/{{ latest.date }}" class="btn btn-primary">📄 اقرأ آخر تقرير</a>
+            {% endif %}
+            <a href="/archive" class="btn btn-secondary">الأرشيف ({{ report_count }} تقرير)</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>كيف يعمل النظام</h2>
+            <p>ثلاثة وكلاء ذكاء اصطناعي متخصصين يعملون معاً كل أسبوع</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon teal">📊</div>
+                <h3>وكيل البيانات</h3>
+                <p>يجمع أسعار الأسهم لأكبر الشركات المدرجة في تداول، يحسب المتوسطات المتحركة ومؤشرات الزخم، ويرصد التحركات غير الطبيعية.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon gold">🔍</div>
+                <h3>وكيل الأخبار</h3>
+                <p>يتابع الأخبار المالية بالعربية والإنجليزية، يقيّم تأثير كل خبر على الشركات المتداولة، ويفرز المهم من غير المهم.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon coral">✍️</div>
+                <h3>وكيل التحليل</h3>
+                <p>يستلم البيانات المُهيكلة من الوكيلين الآخرين ويكتب تعليقاً عربياً أصيلاً عن السوق — ليس قالباً جاهزاً، بل تحليل جديد كل أسبوع.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-title">
+            <h2>رحلة التقرير الأسبوعي</h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">١</div>
+                <h3>جمع البيانات</h3>
+                <p>مساء كل خميس، يبدأ النظام بسحب أسعار الإغلاق وحجم التداول لأهم الأسهم في السوق السعودي.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">٢</div>
+                <h3>تحليل الأخبار</h3>
+                <p>يمسح وكيل الأخبار المصادر العربية والإنجليزية ويسجّل درجة تأثير كل خبر على كل شركة.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">٣</div>
+                <h3>كتابة التقرير</h3>
+                <p>يدمج وكيل التحليل كل البيانات والأخبار ويكتب تقريراً عربياً منظّماً يصل عبر تيليجرام والموقع.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Report Preview -->
+{% if latest %}
+<section class="latest-report">
+    <div class="container">
+        <div class="section-title">
+            <h2>آخر تقرير</h2>
+            <p>{{ latest.date_ar }}</p>
+        </div>
+        <div class="report-preview">
+            <div class="report-preview-header">
+                <h3 style="color: #FFFFFF; font-size: 20px;">{{ latest.title }}</h3>
+                <span class="date">{{ latest.date_ar }}</span>
+            </div>
+            <div class="report-preview-body">
+                {{ latest.preview }}
+            </div>
+            <div class="report-preview-footer">
+                <a href="/report/{{ latest.date }}" class="btn btn-primary">اقرأ التقرير كاملاً</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>تابع التقرير الأسبوعي</h2>
+            <p>انضم لقناة تيليجرام واحصل على تقرير كل خميس مساءً مباشرة على هاتفك.</p>
+            <a href="#" class="btn btn-primary">📱 انضم لقناة تيليجرام</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
