@@ -1,0 +1,26 @@
+server {
+    listen 80;
+    server_name 164.92.160.88;
+
+    # Tadawul KSA site on /ksa
+    location /ksa {
+        rewrite ^/ksa$ /ksa/ permanent;
+    }
+
+    location /ksa/ {
+        proxy_pass http://127.0.0.1:5050/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # Keep existing EGX dashboard on root
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

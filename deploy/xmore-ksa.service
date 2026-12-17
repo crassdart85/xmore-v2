@@ -1,0 +1,15 @@
+[Unit]
+Description=Xmore KSA Web App (Tadawul Weekly Analyst)
+After=network.target
+
+[Service]
+User=xmore
+Group=xmore
+WorkingDirectory=/home/xmore/xmore-v2
+ExecStart=/usr/bin/python3 -m gunicorn --workers 2 --bind 127.0.0.1:5050 --chdir /home/xmore/xmore-v2/web_ksa app:app
+Restart=always
+RestartSec=5
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+[Install]
+WantedBy=multi-user.target
