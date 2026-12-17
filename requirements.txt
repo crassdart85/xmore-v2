@@ -40,4 +40,10 @@ telethon>=1.42.0
 schedule>=1.2.0
 python-dateutil>=2.8.2
 aiohttp>=3.8.0
--e ./openbb_egx
+
+# KSA web + delivery
+flask>=3.0.0
+gunicorn>=21.2.0
+weasyprint>=62.0
+python-telegram-bot>=21.0
+tweepy>=4.14
