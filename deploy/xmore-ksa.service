@@ -2,14 +2,19 @@
 Description=Xmore KSA Web App (Tadawul Weekly Analyst)
 After=network.target
 
+# Paths and user below match the droplet (/home/xmore/xmore2, user xmore).
+# deploy-ksa.sh fills in the real repo path and owner when it installs this.
 [Service]
 User=xmore
 Group=xmore
-WorkingDirectory=/home/xmore/xmore-v2
-ExecStart=/usr/bin/python3 -m gunicorn --workers 2 --bind 127.0.0.1:5050 --chdir /home/xmore/xmore-v2/web_ksa app:app
+WorkingDirectory=/home/xmore/xmore2
+ExecStart=/usr/bin/python3 -m gunicorn --workers 2 --bind 127.0.0.1:5050 --chdir /home/xmore/xmore2/web_ksa app:app
 Restart=always
 RestartSec=5
 Environment=PYTHONDONTWRITEBYTECODE=1
+# The site is served under /ksa/ by Nginx; gunicorn uses this to build links
+# and static URLs with the /ksa prefix.
+Environment=SCRIPT_NAME=/ksa
 
 [Install]
 WantedBy=multi-user.target
