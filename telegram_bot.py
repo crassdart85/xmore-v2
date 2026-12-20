@@ -16,7 +16,7 @@ Usage:
     python telegram_bot.py --send-latest
 
     # Send a specific report file
-    python telegram_bot.py --send reports/weekly_report_2026-12-17.md
+    python telegram_bot.py --send data/reports/weekly_2026-12-17.txt
 
     # Run as bot (listens for commands)
     python telegram_bot.py --run
@@ -34,7 +34,8 @@ logger = logging.getLogger(__name__)
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", "")
 
-REPORTS_DIR = Path("reports")
+# Same folder the weekly generator and KSA site use
+REPORTS_DIR = Path(__file__).resolve().parent / "data" / "reports"
 
 
 # ── Message Formatting ────────────────────────────────────────────────────────
@@ -138,7 +139,7 @@ async def send_latest_report() -> bool:
         logger.error(f"Reports directory not found: {REPORTS_DIR}")
         return False
 
-    reports = sorted(REPORTS_DIR.glob("weekly_report_*.md"), reverse=True)
+    reports = sorted(REPORTS_DIR.glob("weekly_*.txt"), reverse=True)
     if not reports:
         logger.error("No reports found")
         return False
@@ -170,7 +171,7 @@ async def cmd_report(update, context):
         await update.message.reply_text("لا تتوفر تقارير حالياً. يرجى المحاولة لاحقاً.")
         return
 
-    reports = sorted(REPORTS_DIR.glob("weekly_report_*.md"), reverse=True)
+    reports = sorted(REPORTS_DIR.glob("weekly_*.txt"), reverse=True)
     if not reports:
         await update.message.reply_text("لا تتوفر تقارير حالياً.")
         return
