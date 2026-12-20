@@ -8,12 +8,18 @@ Runs the full weekly Tadawul analysis pipeline:
     4. Save report archive
 
 Schedule: Every Thursday at 16:00 Riyadh time (after Tadawul closes at 15:00)
-Cron:     0 16 * * 4   (in Asia/Riyadh timezone)
+Cron (crontab of user xmore on the droplet, system python3). Ubuntu's cron
+ignores CRON_TZ and uses the server clock; DigitalOcean droplets default to UTC and
+Riyadh is UTC+3 all year (no DST), so 16:00 Riyadh = 13:00 UTC:
+    0 13 * * 4 cd /home/xmore/xmore2 && mkdir -p logs && python3 run_weekly.py --no-send >> logs/cron.log 2>&1
+
+Reads keys from the repo-root .env. Saves the report to
+data/reports/weekly_YYYY-MM-DD.txt, which the KSA site (/ksa/archive) shows.
 
 Usage:
     python run_weekly.py              # Run full pipeline
     python run_weekly.py --no-send    # Generate without sending to Telegram
-    python run_weekly.py --dry-run    # Preview only
+    python run_weekly.py --dry-run    # Preview only, nothing saved
 """
 
 import asyncio
@@ -23,12 +29,26 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+# Repo root = folder of this file, so cron can run it from anywhere.
+REPO_ROOT = Path(__file__).resolve().parent
+LOGS_DIR = REPO_ROOT / "logs"
+NEWS_DIR = REPO_ROOT / "data" / "news"
+
+# Load keys (GOOGLE_API_KEY, MARKETAUX_API_KEY, TELEGRAM_*) before the
+# pipeline modules read them at import time.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(REPO_ROOT / ".env")
+except ImportError:
+    pass
+
+LOGS_DIR.mkdir(exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler("logs/weekly_pipeline.log", encoding="utf-8"),
+        logging.FileHandler(LOGS_DIR / "weekly_pipeline.log", encoding="utf-8"),
     ],
 )
 logger = logging.getLogger(__name__)
@@ -36,9 +56,9 @@ logger = logging.getLogger(__name__)
 
 def ensure_dirs():
     """Create required directories."""
-    Path("reports").mkdir(exist_ok=True)
-    Path("logs").mkdir(exist_ok=True)
-    Path("data/news").mkdir(parents=True, exist_ok=True)
+    (REPO_ROOT / "data" / "reports").mkdir(parents=True, exist_ok=True)
+    LOGS_DIR.mkdir(exist_ok=True)
+    NEWS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def run_pipeline(send_telegram: bool = True, dry_run: bool = False) -> bool:
@@ -64,8 +84,8 @@ def run_pipeline(send_telegram: bool = True, dry_run: bool = False) -> bool:
         news_data = collect_saudi_news()
 
         # Save news data for the report
-        news_file = f"data/news/news_{start_time.strftime('%Y-%m-%d')}.json"
-        Path(news_file).write_text(
+        news_file = NEWS_DIR / f"news_{start_time.strftime('%Y-%m-%d')}.json"
+        news_file.write_text(
             json.dumps(news_data, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
@@ -163,7 +183,7 @@ def _build_news_section(sentiment: dict) -> str:
         except ImportError:
             pass
 
-        lines.append(f"- {emoji} **{stock_name}** ({score:+.1f}): {summary}")
+        lines.append(f"- {emoji} {stock_name} ({score:+.1f}): {summary}")
 
     if not has_news:
         lines.append("لا توجد أخبار بارزة تؤثر على الأسهم المتابعة هذا الأسبوع.")
@@ -176,14 +196,12 @@ def _build_news_section(sentiment: dict) -> str:
 def print_cron_setup():
     """Print the cron setup instructions."""
     print("""
-# Xmore Weekly Pipeline — Cron Setup
-# Add to crontab: crontab -e
+# Xmore Weekly Pipeline — Cron Setup (droplet, user xmore, system python3)
+# Edit with: sudo crontab -u xmore -e
 
-# Run every Thursday at 16:00 Riyadh time (13:00 UTC)
-0 13 * * 4 cd /home/xmore/xmore-v2 && /home/xmore/xmore-v2/venv/bin/python run_weekly.py >> /home/xmore/xmore-v2/logs/cron.log 2>&1
-
-# Note: Tadawul closes at 15:00, this runs at 16:00 to ensure data is settled.
-# Adjust the UTC offset if needed (Riyadh = UTC+3, so 16:00 Riyadh = 13:00 UTC)
+# Every Thursday 16:00 Riyadh = 13:00 UTC (server clock is UTC; Ubuntu cron ignores CRON_TZ).
+# Tadawul closes 15:00. Drop --no-send once Telegram is live.
+0 13 * * 4 cd /home/xmore/xmore2 && mkdir -p logs && python3 run_weekly.py --no-send >> logs/cron.log 2>&1
 """)
 
 

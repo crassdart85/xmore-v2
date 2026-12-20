@@ -5,7 +5,8 @@ Generates a structured Arabic weekly report on the Saudi stock market,
 synthesizing price data, technical indicators, and market overview
 using Gemini AI.
 
-Output: Markdown report (Arabic) ready for Telegram and dashboard.
+Output: Arabic report saved as data/reports/weekly_YYYY-MM-DD.txt, the file
+the KSA site (web_ksa), pdf_report.py and x_poster.py read.
 
 Usage:
     python weekly_report.py              # Generate this week's report
@@ -21,6 +22,15 @@ from pathlib import Path
 
 import numpy as np
 import yfinance as yf
+
+# Repo root = folder of this file, so paths don't depend on the cwd (cron).
+REPO_ROOT = Path(__file__).resolve().parent
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(REPO_ROOT / ".env")
+except ImportError:
+    pass
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -52,7 +62,8 @@ REPORT_WATCHLIST = [
 # TASI index
 TASI_SYMBOL = "^TASI.SR"
 
-REPORTS_DIR = Path("reports")
+# Same folder and naming the KSA site reads: data/reports/weekly_YYYY-MM-DD.txt
+REPORTS_DIR = REPO_ROOT / "data" / "reports"
 
 
 # ── Data Collection ───────────────────────────────────────────────────────────
@@ -405,11 +416,44 @@ def generate_fallback_report(data: dict) -> str:
 
 # ── Save & Publish ────────────────────────────────────────────────────────────
 
+MONTHS_AR = [
+    "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+    "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر",
+]
+
+
+def normalize_report(report: str, report_date: str) -> str:
+    """
+    Shape the report the way the KSA site renders it:
+    - drop ``` fences Gemini sometimes wraps the whole answer in
+    - drop **bold** markers (the site shows them as literal asterisks)
+    - first line becomes "# التقرير الأسبوعي للسوق السعودي — <date>" (site/PDF title)
+    """
+    lines = [ln for ln in report.strip().split("\n") if not ln.strip().startswith("```")]
+    lines = [ln.replace("**", "") for ln in lines]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+
+    # Drop the model's own title line and the bare date line under it
+    if lines and not lines[0].lstrip().startswith("##"):
+        lines.pop(0)
+    while lines and lines[0].strip() in ("", report_date):
+        lines.pop(0)
+
+    try:
+        dt = datetime.strptime(report_date, "%Y-%m-%d")
+        date_label = f"{dt.day} {MONTHS_AR[dt.month - 1]} {dt.year}"
+    except ValueError:
+        date_label = report_date
+
+    header = f"# التقرير الأسبوعي للسوق السعودي — {date_label}"
+    return header + "\n\n" + "\n".join(lines).rstrip() + "\n"
+
+
 def save_report(report: str, report_date: str) -> Path:
-    """Save the report to a markdown file."""
-    REPORTS_DIR.mkdir(exist_ok=True)
-    filename = f"weekly_report_{report_date}.md"
-    filepath = REPORTS_DIR / filename
+    """Save the report where the KSA site reads it (weekly_YYYY-MM-DD.txt)."""
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    filepath = REPORTS_DIR / f"weekly_{report_date}.txt"
     filepath.write_text(report, encoding="utf-8")
     logger.info(f"📄 Report saved: {filepath}")
     return filepath
@@ -445,6 +489,8 @@ def generate_weekly_report(dry_run: bool = False) -> tuple[str, Path | None]:
     if not report:
         logger.warning("⚠️ Gemini unavailable, using template fallback")
         report = generate_fallback_report(data)
+
+    report = normalize_report(report, data["report_date"])
 
     # 3. Save
     if dry_run:
